@@ -3,269 +3,486 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Инфрачервено Подово Отопление Mi-Heat | Ai ROOM България</title>
-    <meta name="description" content="Корейско подово отопление Mi-Heat. Спестете до 30% ток. Лесен монтаж под ламинат и плочки.">
+    <title>Ai ROOM | Mi-Heat Bulgaria</title>
     
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto:wght@500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
 
     <style>
-        /* --- CSS Переменные (Бренд) --- */
+        /* --- 1. SETTINGS & VARIABLES (Stax Style) --- */
         :root {
-            --primary: #0F3B68; /* Темно-синий */
-            --accent: #FF8C00;  /* Оранжевый */
-            --bg-dark: #1A1A1A; /* Графит */
-            --text-dark: #2A2A2A;
-            --white: #FFFFFF;
+            /* Brand Colors */
+            --bg-body: #081226;       /* Очень темный синий, почти черный */
+            --bg-card: #0F3B68;       /* Основной синий бренда */
+            --bg-card-hover: #164a80; 
+            --accent: #FF8C00;        /* Оранжевый акцент */
+            --text-main: #FFFFFF;
+            --text-muted: #A0AEC0;
+            
+            /* Radius & Spacing */
+            --radius-lg: 24px;
+            --radius-md: 12px;
+            --radius-btn: 50px;       /* Pill shape buttons */
+            
+            /* Container */
+            --container-width: 1100px;
         }
 
-        /* --- Базовые стили --- */
-        body { margin: 0; padding: 0; font-family: 'Open Sans', sans-serif; color: var(--text-dark); background: var(--white); overflow-x: hidden; }
-        h1, h2, h3 { font-family: 'Roboto', sans-serif; margin: 0; }
-        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.02em; }
+        p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem; }
         
-        /* Кнопка */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --- 2. COMPONENTS --- */
+        
+        /* Buttons */
         .btn {
-            background: var(--accent); color: white; border: none; padding: 15px 40px;
-            font-size: 18px; font-weight: bold; border-radius: 5px; cursor: pointer;
-            text-decoration: none; display: inline-block; transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 32px;
+            background: var(--accent);
+            color: white;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: var(--radius-btn);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px 0 rgba(255, 140, 0, 0.39);
         }
-        .btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(255,140,0,0.4); }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.23);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            border-color: var(--text-main);
+            background: rgba(255,255,255,0.05);
+        }
 
-        /* --- Header --- */
+        /* Badges */
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255, 140, 0, 0.15);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- 3. HEADER --- */
         header {
-            position: fixed; width: 100%; top: 0; z-index: 1000;
-            background: rgba(255,255,255,0.95); box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 10px 0;
+            padding: 24px 0;
+            position: absolute;
+            width: 100%;
+            top: 0;
+            z-index: 10;
         }
-        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
-        .logo { display: flex; align-items: center; gap: 10px; font-weight: 900; color: var(--primary); font-size: 24px; }
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
         .logo img { height: 40px; }
-        .nav-menu a { margin-left: 20px; text-decoration: none; color: var(--primary); font-weight: 600; }
+        
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--text-main); }
 
-        /* --- Hero Section --- */
+        /* --- 4. HERO SECTION (Stax Style: Center Text, Big Image) --- */
         .hero {
-            height: 100vh; background: linear-gradient(135deg, #1a2a3a 0%, #0F3B68 100%);
-            display: flex; align-items: center; color: white; padding-top: 60px;
+            padding-top: 160px;
+            padding-bottom: 100px;
+            text-align: center;
+            position: relative;
         }
-        .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-        .hero h1 { font-size: 52px; line-height: 1.1; margin-bottom: 20px; }
-        .hero p { font-size: 20px; opacity: 0.9; margin-bottom: 30px; }
-        .hero-img img { width: 100%; max-width: 550px; animation: float 4s ease-in-out infinite; }
         
-        @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0); } }
-
-        /* --- Parallax "Пирог" --- */
-        .parallax-wrapper { height: 300vh; position: relative; background: #f4f4f4; }
-        .sticky-content {
-            position: sticky; top: 0; height: 100vh;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden;
+        .hero h1 {
+            font-size: 3.5rem; /* Large text */
+            line-height: 1.1;
+            margin-bottom: 24px;
+            background: linear-gradient(to right, #fff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .layers-box { position: relative; width: 300px; height: 300px; margin-bottom: 20px; perspective: 1000px; }
-        .layer {
-            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
-            background-size: cover; background-position: center; border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2); transition: 0.1s linear;
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            font-size: 1.25rem;
+        }
+
+        .hero-image-container {
+            margin-top: 60px;
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 40px 80px -20px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .hero-image-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* Декоративное пятно (Glow) */
+        .glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: var(--bg-card);
+            filter: blur(100px);
+            opacity: 0.4;
+            border-radius: 50%;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- 5. FEATURES GRID --- */
+        .features {
+            padding: 80px 0;
+        }
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+        .feature-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            transition: 0.3s;
+        }
+        .feature-card:hover {
+            background: rgba(255,255,255,0.06);
+            transform: translateY(-5px);
+        }
+        .icon-box {
+            width: 50px; height: 50px;
+            background: var(--accent);
+            border-radius: 12px;
             display: flex; align-items: center; justify-content: center;
-            color: white; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            font-size: 24px;
+            margin-bottom: 24px;
         }
-        .layer-caption { text-align: center; margin-top: 20px; height: 60px; }
-        .layer-caption h3 { color: var(--primary); font-size: 24px; transition: 0.3s; opacity: 0; transform: translateY(10px); display: none; }
-        .layer-caption h3.active { opacity: 1; transform: translateY(0); display: block; }
 
-        /* --- Calculator --- */
-        .calc-section { padding: 80px 0; background: white; }
-        .calc-box {
-            background: #F0F4F8; padding: 40px; border-radius: 20px;
-            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+        /* --- 6. SPLIT SECTIONS (Zig-Zag) --- */
+        .split-section {
+            padding: 100px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
         }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; }
-        .form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; }
-        .price-result {
-            background: var(--primary); color: white; border-radius: 10px;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px;
-        }
-        .price-result .big-price { font-size: 48px; font-weight: 900; color: var(--accent); margin: 10px 0; }
-
-        /* --- Cat Section --- */
-        .cat-section { padding: 80px 0; }
-        .cat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-        .cat-img { position: relative; overflow: hidden; border-radius: 20px; }
-        .cat-img img { width: 100%; display: block; transition: 0.5s; }
-        .cat-img:hover img { transform: scale(1.05); }
-
-        /* --- Footer --- */
-        footer { background: var(--bg-dark); color: #888; text-align: center; padding: 40px 0; }
         
-        /* --- Mobile Responsive --- */
-        @media (max-width: 768px) {
-            .hero-grid, .calc-box, .cat-grid { grid-template-columns: 1fr; text-align: center; }
-            .nav-menu { display: none; } /* Упрощение для демо */
-            .hero h1 { font-size: 32px; }
-            .hero-img { order: -1; margin-bottom: 30px; }
-            .layers-box { width: 250px; height: 250px; }
+        .split-section.reversed {
+            direction: rtl; /* Трюк для смены порядка колонок */
+        }
+        .split-section.reversed > * {
+            direction: ltr; /* Возвращаем текст в норму */
+        }
+
+        .split-content h2 { font-size: 2.5rem; margin-bottom: 24px; }
+        
+        .split-image {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .split-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s;
+        }
+        .split-image:hover img { transform: scale(1.03); }
+
+        /* --- 7. CALCULATOR (Card Style) --- */
+        .calc-wrapper {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 60px;
+            margin: 80px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            font-size: 1.1rem;
+            font-family: inherit;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .price-box {
+            text-align: center;
+            background: rgba(0,0,0,0.2);
+            padding: 40px;
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .big-price {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--accent);
+            line-height: 1;
+            margin: 20px 0;
+        }
+
+        /* --- 8. FOOTER --- */
+        footer {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding: 60px 0;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 2.5rem; }
+            .split-section { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .split-section.reversed { direction: ltr; }
+            .calc-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="container nav-flex">
+        <div class="container nav-wrapper">
             <div class="logo">
-                <img src="logo.png" alt="Ai ROOM"> Ai ROOM
+                <img src="Logo.png" alt="Ai ROOM"> 
+                <span>Ai ROOM</span>
             </div>
-            <nav class="nav-menu">
+            <nav class="nav-links">
+                <a href="#features">Предимства</a>
                 <a href="#tech">Технология</a>
-                <a href="#calc">Калкулатор</a>
-                <a href="#contact">Контакти</a>
+                <a href="#reviews">Отзиви</a>
             </nav>
-            <a href="tel:+359888888888" class="btn" style="padding: 10px 20px; font-size: 14px;">Обади се</a>
+            <a href="#calc" class="btn btn-outline">Калкулатор</a>
         </div>
     </header>
 
     <section class="hero">
-        <div class="container hero-grid">
-            <div class="hero-text">
-                <h1>Отопление от бъдещето <br><span style="color:var(--accent)">Mi-Heat България</span></h1>
-                <p>Икономично, екологично и лесно за монтаж. Корейско качество с 20 години гаранция.</p>
-                <a href="#calc" class="btn">Изчисли цена</a>
-            </div>
-            <div class="hero-img">
-                <img src="hero-roll.webp" alt="Mi-Heat Roll">
-            </div>
-        </div>
-    </section>
-
-    <section class="parallax-wrapper" id="tech">
-        <div class="sticky-content">
-            <h2 style="margin-bottom: 30px; color: var(--primary);">Само 4mm дебелина</h2>
-            <div class="layers-box">
-                <div class="layer layer-1" style="z-index: 1; background-image: url('layer-base.jpg');"></div>
-                <div class="layer layer-2" style="z-index: 2; background-image: url('layer-underlay.jpg'); opacity: 0; transform: translateY(100px);"></div>
-                <div class="layer layer-3" style="z-index: 3; background-image: url('layer-film.webp'); opacity: 0; transform: translateY(200px);"></div>
-            </div>
-            <div class="layer-caption">
-                <h3 class="cap-1 active">1. Бетонна основа</h3>
-                <h3 class="cap-2">2. Изолационна подложка</h3>
-                <h3 class="cap-3">3. Mi-Heat Нано-карбон</h3>
-            </div>
-        </div>
-    </section>
-
-    <section class="calc-section" id="calc">
+        <div class="glow"></div>
         <div class="container">
-            <h2 style="text-align: center; margin-bottom: 40px; color: var(--primary);">Колко струва комфортът?</h2>
-            <div class="calc-box">
+            <span class="badge">Ново поколение отопление</span>
+            <h1>Корейска топлина <br> във вашия дом</h1>
+            <p>Спестете до 30% от сметките за ток с инфрачервено фолио Mi-Heat. Лесен монтаж, безшумна работа и 20 години гаранция.</p>
+            
+            <div style="display: flex; gap: 16px; justify-content: center;">
+                <a href="#calc" class="btn">Изчисли цена</a>
+                <a href="#tech" class="btn btn-outline">Как работи?</a>
+            </div>
+
+            <div class="hero-image-container">
+                <img src="mi-heat-highend-heizfolie-200watt-m-50cm-breit-konfektioniert2-600x600.webp" alt="Mi-Heat Film">
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="container">
+            <div class="grid-3">
+                <div class="feature-card">
+                    <div class="icon-box">⚡</div>
+                    <h3>Икономия на ток</h3>
+                    <p>Инфрачервеното отопление нагрява обектите, а не въздуха, което пести до 30% енергия.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">🛡️</div>
+                    <h3>20 години гаранция</h3>
+                    <p>Оригинален корейски продукт с въглеродни нанотръби. Работи над 50 години.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon-box">🔧</div>
+                    <h3>Лесен монтаж</h3>
+                    <p>Система "сух монтаж". Полага се директно под ламинат без замазки и лепила.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container split-section">
+        <div class="split-image">
+            <img src="kotiki-1.jpg" alt="Cat on warm floor">
+        </div>
+        <div class="split-content">
+            <span class="badge" style="background: rgba(46, 204, 113, 0.2); color: #2ecc71;">Здраве & Комфорт</span>
+            <h2>Одобрено от най-важните експерти</h2>
+            <p>За разлика от климатиците, Mi-Heat не вдига прах и не изсушава въздуха. Топлината е мека, като слънчевите лъчи.</p>
+            <p>Идеално решение за семейства с малки деца и домашни любимци. Забравете за студените крака завинаги.</p>
+        </div>
+    </section>
+
+    <section class="container split-section reversed" id="tech">
+        <div class="split-image">
+            <img src="pirog-pod-laminat-na-styazhku-800x812.jpg" alt="Floor Layers">
+        </div>
+        <div class="split-content">
+            <span class="badge">Технология</span>
+            <h2>Само 4мм дебелина</h2>
+            <p>Инсталацията е толкова тънка, че не променя нивото на пода. </p>
+            <ul style="list-style: none; padding: 0; color: var(--text-muted);">
+                <li style="margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                    <strong style="color: white;">1. Основа:</strong> Бетон или старо покритие
+                </li>
+                <li style="margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                    <strong style="color: white;">2. Изолация:</strong> Депрон 3-5мм
+                </li>
+                <li style="margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                    <strong style="color: white;">3. Mi-Heat:</strong> Отоплително фолио
+                </li>
+                <li>
+                    <strong style="color: white;">4. Финиш:</strong> Ламинат / Паркет
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="container" id="calc">
+        <div class="calc-wrapper">
+            <div class="glow" style="width: 300px; height: 300px; left: 80%; top: 20%; background: var(--accent);"></div>
+            
+            <div style="text-align: center; margin-bottom: 40px; position: relative; z-index: 2;">
+                <h2>Калкулатор на разходите</h2>
+                <p>Разберете колко ще струва топлината за вашата стая</p>
+            </div>
+
+            <div class="calc-grid">
                 <div class="calc-form">
-                    <div class="form-group">
+                    <div class="form-group" style="margin-bottom: 24px;">
                         <label>Площ на стаята (m²)</label>
-                        <input type="number" id="area" value="15" min="1" oninput="calculate()">
+                        <input type="number" id="area" class="form-input" value="15" min="1" oninput="calculate()">
                     </div>
-                    <div class="form-group">
-                        <label>Терморегулатор</label>
-                        <select id="thermo" onchange="calculate()">
-                            <option value="80">Сензорен (80 лв)</option>
+                    
+                    <div class="form-group" style="margin-bottom: 24px;">
+                        <label>Тип терморегулатор</label>
+                        <select id="thermo" class="form-input" onchange="calculate()">
+                            <option value="80">Механичен (80 лв)</option>
                             <option value="120">Wi-Fi Smart (120 лв)</option>
-                            <option value="0">Не ми трябва</option>
+                            <option value="0">Без регулатор</option>
                         </select>
                     </div>
-                    <p style="font-size: 14px; color: #666;">* Изчисляваме покритие 80% от площта (без мебелите).</p>
+
+                    <div class="form-group">
+                        <label>Тип монтаж</label>
+                        <select id="install" class="form-input" onchange="calculate()">
+                            <option value="0">Ще монтирам сам (0 лв)</option>
+                            <option value="15">Поръчай монтаж (+15 лв/m²)</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="price-result">
-                    <span>Ориентировъчна цена:</span>
-                    <span class="big-price" id="finalPrice">0 лв.</span>
-                    <button class="btn" style="background: white; color: var(--accent); margin-top: 15px;">Поръчай Kit</button>
+
+                <div class="price-box">
+                    <span style="color: var(--text-muted); text-transform: uppercase; font-size: 0.9rem; font-weight: 700;">Обща цена за комплект</span>
+                    <div class="big-price" id="finalPrice">0 лв</div>
+                    <p style="font-size: 0.9rem;">В цената са включени: Фолио, кабели, изолация, клеми и терморегулатор.</p>
+                    <button class="btn" style="width: 100%;">Поръчай по WhatsApp</button>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="cat-section">
-        <div class="container cat-grid">
-            <div class="cat-img">
-                <img src="cat.jpg" alt="Happy Cat">
-            </div>
-            <div class="cat-text">
-                <h2 style="color: var(--primary); margin-bottom: 20px;">Одобрено от котките</h2>
-                <p style="line-height: 1.6;">Инфрачервеното отопление е най-близкото до слънчевата топлина. То е напълно безопасно, не изсушава въздуха и премахва влагата. Идеално за семейства с деца и домашни любимци.</p>
-                <ul style="margin-top: 20px; list-style: none; padding: 0;">
-                    <li>✅ Без прах и алергии</li>
-                    <li>✅ Топъл под за игри</li>
-                    <li>✅ Здравословен микроклимат</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact">
+    <footer>
         <div class="container">
-            <img src="logo.png" style="height: 30px; filter: grayscale(1) brightness(200%); opacity: 0.5; margin-bottom: 10px;">
-            <p>© 2026 Ai ROOM Bulgaria. Всички права запазени.</p>
-            <p>Варна, България | +359 88 123 456</p>
+            <div class="logo" style="justify-content: center; margin-bottom: 20px; opacity: 0.7;">
+                <img src="Logo.png" alt="Ai ROOM" style="filter: brightness(0) invert(1);"> 
+                <span>Ai ROOM</span>
+            </div>
+            <p>&copy; 2026 Ai ROOM Bulgaria. Всички права запазени.</p>
         </div>
     </footer>
 
     <script>
-        // 1. Калькулятор
         function calculate() {
-            const area = document.getElementById('area').value;
-            const thermoPrice = parseInt(document.getElementById('thermo').value);
+            // Входные данные
+            const area = parseFloat(document.getElementById('area').value) || 0;
+            const thermoPrice = parseFloat(document.getElementById('thermo').value);
+            const installPricePerSqm = parseFloat(document.getElementById('install').value);
+
+            // Цены материалов (можно менять)
             const filmPrice = 35; // Цена за м2 пленки
             const underlayPrice = 10; // Цена за м2 подложки
 
-            const effectiveArea = area * 0.8; // Полезная площадь
-            const total = (effectiveArea * (filmPrice + underlayPrice)) + thermoPrice;
-
-            document.getElementById('finalPrice').innerText = Math.round(total) + " лв.";
-        }
-        calculate(); // Запуск при старте
-
-        // 2. Параллакс анимация
-        window.addEventListener('scroll', () => {
-            const wrapper = document.querySelector('.parallax-wrapper');
-            const box = document.querySelector('.layers-box');
+            // Расчет (покрытие 80% площади пленкой, 100% подложкой)
+            const filmArea = area * 0.8;
             
-            // Расчет позиции
-            const start = wrapper.offsetTop;
-            const end = start + wrapper.offsetHeight - window.innerHeight;
-            const scroll = window.scrollY;
+            // Формула: (Пленка * 0.8) + (Подложка * 1.0) + Терморегулятор + (Монтаж * Площадь)
+            let total = (filmArea * filmPrice) + (area * underlayPrice) + thermoPrice + (area * installPricePerSqm);
 
-            if (scroll > start && scroll < end) {
-                const progress = (scroll - start) / (end - start); // от 0 до 1
-                
-                // Элементы
-                const l2 = document.querySelector('.layer-2');
-                const l3 = document.querySelector('.layer-3');
-                
-                const c1 = document.querySelector('.cap-1');
-                const c2 = document.querySelector('.cap-2');
-                const c3 = document.querySelector('.cap-3');
-
-                // Логика движения слоев
-                if (progress > 0.3) {
-                    l2.style.opacity = 1; 
-                    l2.style.transform = 'translateY(0)';
-                    toggleCaption(c2);
-                } else {
-                    l2.style.opacity = 0; 
-                    l2.style.transform = 'translateY(100px)';
-                    toggleCaption(c1);
-                }
-
-                if (progress > 0.6) {
-                    l3.style.opacity = 1; 
-                    l3.style.transform = 'translateY(0)';
-                    toggleCaption(c3);
-                } else {
-                    l3.style.opacity = 0; 
-                    l3.style.transform = 'translateY(200px)';
-                }
-            }
-        });
-
-        function toggleCaption(activeCap) {
-            document.querySelectorAll('.layer-caption h3').forEach(el => el.classList.remove('active'));
-            activeCap.classList.add('active');
+            // Вывод
+            document.getElementById('finalPrice').innerText = Math.round(total) + " лв";
         }
+
+        // Запуск при старте
+        calculate();
     </script>
+
 </body>
 </html>
